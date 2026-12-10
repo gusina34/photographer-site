@@ -11,8 +11,12 @@ const ALBUMS = [
     photos: ["photos/newborn/1.jpg?v=1796910791", "photos/newborn/2.jpg?v=1796910791", "photos/newborn/3.jpg?v=1796910791",
              "photos/newborn/4.jpg?v=1796910791", "photos/newborn/5.jpg?v=1796910791"],
   },
+  {
+    title: "Лето",
+    photos: ["photos/summer/1.jpg?v=1796911918", "photos/summer/2.jpg?v=1796911918", "photos/summer/3.jpg?v=1796911918", "photos/summer/4.jpg?v=1796911918"],
+  },
   // Новый альбом добавляется так же:
-  // { title: "Название", photos: ["photos/папка/1.jpg?v=1796910791", "photos/папка/2.jpg?v=1796910791"] },
+  // { title: "Название", photos: ["photos/папка/1.jpg", "photos/папка/2.jpg"] },
 ];
 
 // ===== Почта, куда приходят заявки =====
