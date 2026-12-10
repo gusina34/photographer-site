@@ -6,6 +6,11 @@ const ALBUMS = [
     photos: ["photos/garden/2.jpg", "photos/garden/1.jpg", "photos/garden/3.jpg",
              "photos/garden/4.jpg", "photos/garden/5.jpg", "photos/garden/6.jpg"],
   },
+  {
+    title: "Новорождённые",
+    photos: ["photos/newborn/1.jpg", "photos/newborn/2.jpg", "photos/newborn/3.jpg",
+             "photos/newborn/4.jpg", "photos/newborn/5.jpg"],
+  },
   // Новый альбом добавляется так же:
   // { title: "Название", photos: ["photos/папка/1.jpg", "photos/папка/2.jpg"] },
 ];
