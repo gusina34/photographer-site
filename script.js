@@ -11,7 +11,7 @@ const ALBUMS = [
 ];
 
 // ===== Почта, куда приходят заявки =====
-const BOOKING_EMAIL = "your@email.com";
+const BOOKING_EMAIL = "nina.yshapovalova@gmail.com";
 
 
 // Albums + lightbox
