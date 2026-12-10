@@ -7,7 +7,7 @@ const ALBUMS = [
              "photos/garden/4.jpg", "photos/garden/5.jpg", "photos/garden/6.jpg"],
   },
   {
-    title: "Новорождённые",
+    title: "Ньюборн",
     photos: ["photos/newborn/1.jpg", "photos/newborn/2.jpg", "photos/newborn/3.jpg",
              "photos/newborn/4.jpg", "photos/newborn/5.jpg"],
   },
