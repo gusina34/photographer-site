@@ -3,16 +3,16 @@
 const ALBUMS = [
   {
     title: "В саду",
-    photos: ["photos/garden/2.jpg", "photos/garden/1.jpg", "photos/garden/3.jpg",
-             "photos/garden/4.jpg", "photos/garden/5.jpg", "photos/garden/6.jpg"],
+    photos: ["photos/garden/2.jpg?v=1796910791", "photos/garden/1.jpg?v=1796910791", "photos/garden/3.jpg?v=1796910791",
+             "photos/garden/4.jpg?v=1796910791", "photos/garden/5.jpg?v=1796910791", "photos/garden/6.jpg?v=1796910791"],
   },
   {
     title: "Ньюборн",
-    photos: ["photos/newborn/1.jpg", "photos/newborn/2.jpg", "photos/newborn/3.jpg",
-             "photos/newborn/4.jpg", "photos/newborn/5.jpg"],
+    photos: ["photos/newborn/1.jpg?v=1796910791", "photos/newborn/2.jpg?v=1796910791", "photos/newborn/3.jpg?v=1796910791",
+             "photos/newborn/4.jpg?v=1796910791", "photos/newborn/5.jpg?v=1796910791"],
   },
   // Новый альбом добавляется так же:
-  // { title: "Название", photos: ["photos/папка/1.jpg", "photos/папка/2.jpg"] },
+  // { title: "Название", photos: ["photos/папка/1.jpg?v=1796910791", "photos/папка/2.jpg?v=1796910791"] },
 ];
 
 // ===== Почта, куда приходят заявки =====
@@ -87,6 +87,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     dots.appendChild(b);
   });
   function go(i) {
+    slides.forEach(s => s.classList.remove("prev"));
+    if (i !== cur) slides[cur].classList.add("prev"); // старый кадр остаётся под новым, пока тот проявляется
     slides[cur].classList.remove("active"); dots.children[cur].classList.remove("on");
     cur = (i + slides.length) % slides.length;
     slides[cur].classList.add("active"); dots.children[cur].classList.add("on");
