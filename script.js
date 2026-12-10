@@ -12,7 +12,7 @@ const ALBUMS = [
              "photos/newborn/4.jpg?v=1796910791", "photos/newborn/5.jpg?v=1796910791"],
   },
   {
-    title: "Лето",
+    title: "Детство",
     photos: ["photos/summer/1.jpg?v=1796911918", "photos/summer/2.jpg?v=1796911918", "photos/summer/3.jpg?v=1796911918", "photos/summer/4.jpg?v=1796911918"],
   },
   // Новый альбом добавляется так же:
