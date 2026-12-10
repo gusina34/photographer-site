@@ -2,17 +2,17 @@
 // Первое фото альбома — обложка.
 const ALBUMS = [
   {
-    title: "В саду",
+    title: "Арчи",
     photos: ["photos/garden/2.jpg?v=1796910791", "photos/garden/1.jpg?v=1796910791", "photos/garden/3.jpg?v=1796910791",
              "photos/garden/4.jpg?v=1796910791", "photos/garden/5.jpg?v=1796910791", "photos/garden/6.jpg?v=1796910791"],
   },
   {
-    title: "Ньюборн",
+    title: "Тимофей",
     photos: ["photos/newborn/1.jpg?v=1796910791", "photos/newborn/2.jpg?v=1796910791", "photos/newborn/3.jpg?v=1796910791",
              "photos/newborn/4.jpg?v=1796910791", "photos/newborn/5.jpg?v=1796910791"],
   },
   {
-    title: "Детство",
+    title: "Семья",
     photos: ["photos/summer/1.jpg?v=1796912434", "photos/summer/2.jpg?v=1796912434", "photos/summer/3.jpg?v=1796912434", "photos/summer/5.jpg?v=1796912434", "photos/summer/4.jpg?v=1796913281", "photos/summer/7.jpg?v=1796913281"],
   },
   // Новый альбом добавляется так же:
