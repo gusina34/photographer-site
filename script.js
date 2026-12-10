@@ -23,18 +23,33 @@ const ALBUMS = [
 const BOOKING_EMAIL = "nina.yshapovalova@gmail.com";
 
 
-// Albums + lightbox
+// Все фото в альбоме одного размера (квадрат). Здесь можно сдвинуть кадрирование:
+// "по горизонтали по вертикали" — 0% лево/верх, 100% право/низ.
+const CROP = {
+  "photos/garden/1.jpg": "50% 72%", "photos/garden/3.jpg": "50% 50%", "photos/garden/5.jpg": "50% 75%",
+  "photos/garden/2.jpg": "45% 50%", "photos/garden/4.jpg": "52% 50%", "photos/garden/6.jpg": "60% 50%",
+  "photos/newborn/2.jpg": "20% 50%", "photos/newborn/3.jpg": "25% 50%", "photos/newborn/4.jpg": "52% 50%", "photos/newborn/5.jpg": "68% 50%",
+  "photos/summer/1.jpg": "70% 50%", "photos/summer/2.jpg": "55% 50%", "photos/summer/3.jpg": "50% 50%",
+  "photos/summer/4.jpg": "50% 50%", "photos/summer/5.jpg": "60% 50%", "photos/summer/7.jpg": "50% 50%",
+};
+// Альбомы: открываются отдельной страницей, фото идут сверху вниз
 const albumsEl = document.getElementById("albums");
-const lb = document.getElementById("lightbox");
-const lbImg = lb.querySelector("img");
-let cur = [], idx = 0;
-function show(i) {
-  idx = (i + cur.length) % cur.length;
-  lbImg.src = cur[idx];
-  lb.querySelector(".lb-count").textContent = `${idx + 1} / ${cur.length}`;
+const av = document.getElementById("albumView");
+const avPhotos = av.querySelector(".av-photos");
+function openAlbum(a, push = true) {
+  av.querySelector(".av-title h2").textContent = a.title;
+  av.querySelector(".av-title span").textContent = `${a.photos.length} фото`;
+  avPhotos.innerHTML = a.photos.map((p, i) => `<img src="${p}" alt="${a.title} — фото ${i + 1}" style="object-position:${CROP[p.split("?")[0]] || "50% 50%"}" ${i > 1 ? 'loading="lazy"' : ""}>`).join("");
+  av.classList.add("open"); av.setAttribute("aria-hidden", "false"); av.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  if (push) history.pushState({ album: a.title }, "");
 }
-function openAlbum(a) { cur = a.photos; show(0); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
-function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+function closeAlbum(fromHistory = false) {
+  if (!av.classList.contains("open")) return;
+  av.classList.remove("open"); av.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (!fromHistory && history.state && history.state.album) history.back();
+}
 ALBUMS.forEach(a => {
   const el = document.createElement("div");
   el.className = "album";
@@ -43,23 +58,9 @@ ALBUMS.forEach(a => {
   el.onclick = () => openAlbum(a);
   albumsEl.appendChild(el);
 });
-lb.querySelector(".lb-close").onclick = closeLb;
-lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); show(idx - 1); };
-lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); show(idx + 1); };
-lb.onclick = e => { if (e.target === lb) closeLb(); };
-lbImg.onclick = e => { e.stopPropagation(); show(idx + 1); };
-document.addEventListener("keydown", e => {
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") closeLb();
-  if (e.key === "ArrowRight") show(idx + 1);
-  if (e.key === "ArrowLeft") show(idx - 1);
-});
-let tx = 0;
-lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
-lb.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-});
+av.querySelectorAll(".av-back, .av-close, .av-back2").forEach(b => b.onclick = () => closeAlbum());
+window.addEventListener("popstate", () => closeAlbum(true)); // кнопка «назад» в браузере / свайп на телефоне
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAlbum(); });
 
 // Mobile menu
 const nav = document.getElementById("nav");

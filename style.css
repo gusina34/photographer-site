@@ -316,3 +316,22 @@ summary { font-family: var(--display); font-weight: 500; font-size: 1.35rem; let
 .hero2-title em { font-style: normal; color: var(--pink); }
 @media (max-width: 820px) { .hero2-title { font-size: 14vw; } }
 .hero2-side p { font-family: "Manrope", sans-serif; font-style: normal; font-weight: 500; font-size: 1.12rem; line-height: 1.55; }
+
+/* Альбом: отдельный экран, фото листаются вниз, все одного размера */
+.album-view { position: fixed; inset: 0; z-index: 60; background: var(--cream); overflow-y: auto; -webkit-overflow-scrolling: touch; display: none; }
+.album-view.open { display: block; }
+.av-bar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 12px 3vw; background: rgba(244,239,236,.95); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(15,29,92,.1); }
+.av-title { text-align: center; color: var(--blue); }
+.av-title h2 { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.1; }
+.av-title span { font-family: "Montserrat", sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
+.av-back, .av-close { background: none; border: 0; cursor: pointer; color: var(--blue); font-family: var(--display); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 4px; }
+.av-back { justify-self: start; }
+.av-close { justify-self: end; font-size: 2.2rem; line-height: 1; font-family: sans-serif; }
+.av-photos { margin: 0 auto; padding: 24px 3vw 10px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.av-photos img { width: min(100%, calc(100vh - 120px)); aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
+.av-end { text-align: center; padding: 20px 0 60px; }
+@media (max-width: 820px) {
+  .av-photos { padding: 10px 0 6px; gap: 8px; }
+  .av-photos img { width: 100%; }
+  .av-back { font-size: .85rem; }
+}

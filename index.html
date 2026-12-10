@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Manrope:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Mrs+Saint+Delafield&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1796917598">
+  <link rel="stylesheet" href="style.css?v=1796917927">
 </head>
 <body>
 
@@ -210,14 +210,16 @@
   © <span id="year"></span> Nina Shapovalova | Photographer
 </footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" aria-label="Закрыть">×</button>
-  <button class="lb-prev" aria-label="Назад">‹</button>
-  <img alt="">
-  <button class="lb-next" aria-label="Вперёд">›</button>
-  <div class="lb-count"></div>
+<div class="album-view" id="albumView" aria-hidden="true">
+  <div class="av-bar">
+    <button class="av-back" aria-label="Назад к альбомам">← Назад</button>
+    <div class="av-title"><h2></h2><span></span></div>
+    <button class="av-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="av-photos"></div>
+  <div class="av-end"><button class="btn av-back2">К альбомам</button></div>
 </div>
 
-<script src="script.js?v=1796913871"></script>
+<script src="script.js?v=1796917927"></script>
 </body>
 </html>
