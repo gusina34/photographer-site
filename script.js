@@ -1,13 +1,13 @@
 // ===== Альбомы портфолио: замените ссылки на свои фото (например "photos/anna/1.jpg") =====
 // Первое фото альбома — обложка.
-const ph = (seed, n) => Array.from({ length: n }, (_, i) => `https://picsum.photos/seed/${seed}${i}/1000/1250`);
 const ALBUMS = [
-  { title: "Анна",          photos: ph("anna", 9) },
-  { title: "Love Story",    photos: ph("love", 12) },
-  { title: "Семья",        photos: ph("fam", 8) },
-  { title: "Собаки и их люди", photos: ph("dog", 10) },
-  { title: "Студия",        photos: ph("studio", 7) },
-  { title: "Лето",        photos: ph("summer", 11) },
+  {
+    title: "В саду",
+    photos: ["photos/garden/2.jpg", "photos/garden/1.jpg", "photos/garden/3.jpg",
+             "photos/garden/4.jpg", "photos/garden/5.jpg", "photos/garden/6.jpg"],
+  },
+  // Новый альбом добавляется так же:
+  // { title: "Название", photos: ["photos/папка/1.jpg", "photos/папка/2.jpg"] },
 ];
 
 // ===== Почта, куда приходят заявки =====
