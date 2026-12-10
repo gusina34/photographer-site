@@ -72,3 +72,25 @@ document.getElementById("form").onsubmit = e => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+
+// Слайд-шоу на главной: кадры меняются каждые 5 секунд
+(function () {
+  const box = document.getElementById("slideshow");
+  if (!box) return;
+  const slides = [...box.querySelectorAll("img")];
+  const dots = box.querySelector(".dots");
+  let cur = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Фото " + (i + 1));
+    b.onclick = () => { go(i); restart(); };
+    dots.appendChild(b);
+  });
+  function go(i) {
+    slides[cur].classList.remove("active"); dots.children[cur].classList.remove("on");
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add("active"); dots.children[cur].classList.add("on");
+  }
+  function restart() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000); }
+  go(0); restart();
+})();
