@@ -310,3 +310,9 @@ summary { font-family: var(--display); font-weight: 500; font-size: 1.35rem; let
 
 /* Фото «Обо мне» */
 .about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: 0; }
+
+/* «Ловлю моменты» — в общем журнальном стиле (Oswald, как заголовки разделов) */
+.hero2-title { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .01em; line-height: .95; font-size: clamp(2.8rem, 5.4vw, 5rem); color: var(--blue); }
+.hero2-title em { font-style: normal; color: var(--pink); }
+@media (max-width: 820px) { .hero2-title { font-size: 14vw; } }
+.hero2-side p { font-family: "Manrope", sans-serif; font-style: normal; font-weight: 500; font-size: 1.12rem; line-height: 1.55; }
