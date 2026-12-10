@@ -273,3 +273,9 @@ summary { font-family: var(--display); font-weight: 500; font-size: 1.35rem; let
   .hero .hero-title { align-self: end; margin-bottom: 10px; }
   .hero-side { align-self: start; }
 }
+
+/* Второе фото на обложке (только на компьютере) */
+.hero-photo2 { display: none; }
+@media (min-width: 821px) {
+  .hero-photo2 { display: block; grid-column: 1; grid-row: 2; justify-self: end; align-self: start; margin-top: 30px; width: min(62%, 380px); aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; box-shadow: 0 20px 45px rgba(15,29,92,.15); }
+}
